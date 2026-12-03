@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulari ZAMST × CB Grup Barna (Web-to-Lead)</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:24px auto;padding:0 16px;color:#050505}
+  label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+  input,select,textarea{width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1px solid #bbb;border-radius:6px}
+  .check{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px}
+  .check input{width:auto;margin-top:3px}
+  button{margin-top:18px;width:100%;padding:14px;font-size:16px;font-weight:700;background:#E31E24;color:#fff;border:0;border-radius:6px;cursor:pointer}
+  .hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<h2>Sol·licitud de descompte · ZAMST</h2>
+<p>Ompli el formulari i t'enviarem l'avantatge per a socis i famílies del CB Grup Barna.</p>
+
+<form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+  <!-- Identificador de l'org cbgb2 (no és secret) -->
+  <input type="hidden" name="oid" value="00Dd100000FNKrv">
+  <!-- Origen del lead: sempre ZAMST -->
+  <input type="hidden" name="lead_source" value="Landing ZAMST">
+  <!-- Pàgina de retorn després d'enviar (ajusta-la quan tinguem la pàgina de gràcies) -->
+  <input type="hidden" name="retURL" value="https://www.cbgrupbarna.com/partners/zamst/">
+  <!-- Camp trampa contra robots: ha de quedar buit -->
+  <div class="hp" aria-hidden="true"><label>Web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <label for="first_name">Nom *</label>
+  <input id="first_name" name="first_name" maxlength="40" required>
+
+  <label for="last_name">Cognoms *</label>
+  <input id="last_name" name="last_name" maxlength="80" required>
+
+  <label for="email">Correu *</label>
+  <input id="email" name="email" type="email" maxlength="80" required>
+
+  <label for="phone">Mòbil *</label>
+  <input id="phone" name="phone" type="tel" maxlength="40" required>
+
+  <label for="company">Equip, club o empresa</label>
+  <input id="company" name="company" maxlength="80">
+
+  <label for="title">Perfil *</label>
+  <select id="title" name="title" required>
+    <option value="">Tria…</option>
+    <option>Soci/sòcia del club</option>
+    <option>Família de jugador/a</option>
+    <option>Entrenador/a</option>
+    <option>Altre</option>
+  </select>
+
+  <label for="description">Missatge (opcional)</label>
+  <textarea id="description" name="description" rows="3" maxlength="500"></textarea>
+
+  <label class="check"><input type="checkbox" required>
+    <span>He llegit i accepto la política de privacitat. Accepto que el club comparteixi el meu nom i mòbil amb ZAMST (Medigros Spain SL) per atendre la meva sol·licitud.</span>
+  </label>
+
+  <button type="submit">Enviar</button>
+</form>
+</body>
+</html>
